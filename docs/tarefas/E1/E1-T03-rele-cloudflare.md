@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | A fazer |
+| Status | Em andamento |
 | Entrega | E1 |
 | Tipo | desenvolvimento + spike |
 | Tamanho | M (até 1 dia) |
@@ -86,3 +86,6 @@ xUnit + FluentAssertions; `sealed` por padrão; `record` para DTOs; async com `C
 ## 13. Comentários
 - 2026-12-18: card criado.
 - Dependências externas: conta Cloudflare (gratuita); app na Meta com número de teste; app secret e verify token. Quem resolve: Marcelo (criar as contas); o time guia o passo a passo.
+- 2026-12-18: iniciada pela parte que não depende da Meta (relay/ local: esquema D1, rotas, HMAC, token, testes). Conta Cloudflare validada via wrangler (OAuth, d1 write). Pendente da Meta: app, número de teste, app secret, spike CA-5. Sem deploy nem recurso remoto até a Meta estar pronta.
+- 2026-12-18: parte local pronta e revisada (APROVADO): `relay/` com rotas, HMAC sobre o corpo bruto, tempo constante, D1 local, poda; `npm test` 19 aprovados (18 + teste de falha fechada com segredo ausente, sugestão do revisor aplicada) e `tsc --noEmit` sem erros; `npm audit --omit=dev` sem vulnerabilidades. CA-1 a CA-4 atendidos. Status segue "Em andamento".
+- 2026-12-18: pendentes: CA-5 (spike de reenvio com o app da Meta e o número de teste) e CA-6 (CPU do HMAC no Cloudflare), mais deploy (`d1 create`, `migrations apply --remote`, `secret put`, `deploy`) e atualizar o dossiê `rele-webhook-nuvem`. Quem resolve: Marcelo (app da Meta e cadastro do webhook). Débitos: migrar `@cloudflare/vitest-pool-workers` para `@cloudflare/vitest-plugin`; `compatibility_date` 2026-08-01 (limite do workerd instalado).

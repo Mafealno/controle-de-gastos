@@ -1,0 +1,4 @@
+# Valores de mentira, só para rodar localmente. Copie para .dev.vars.
+APP_SECRET=app-secret-de-mentira
+VERIFY_TOKEN=verify-token-de-mentira
+PC_TOKEN=pc-token-de-mentira

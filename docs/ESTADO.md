@@ -7,7 +7,7 @@
 | Entrega atual | E1 — registrar gastos por texto e áudio, sem confirmação, mesmo com o PC desligado |
 | Etapa atual | 5 Desenvolver (E1) |
 | Catálogo | 0 feitas · 6 na entrega atual · 10 em espera (ver `01-escopo.md` §5) |
-| Próximo passo | T03 (relé) espera as contas Cloudflare e Meta; sem ela, a T05 a T11 ficam bloqueadas (T06 e T05 dependem da T03) |
+| Próximo passo | Marcelo criar o app da Meta (número de teste, App Secret); depois publicar o relé e fechar a T03 (CA-5 e CA-6); T05 a T11 dependem da T03 |
 
 ## Portões
 - [x] Briefing aprovado (2026-12-07); mudança de escopo de 2026-12-15 aprovada (2026-12-18)
@@ -67,3 +67,5 @@
 - `IMessageSource`, `InboxWriter` (idempotente, checkpoint na mesma transação), colunas `Text` e `MediaRef`, conversor UTC. 22 testes passando; revisor aprovou.
 ### 2026-12-18 — E1-T07 — feita
 - Opções de orçamento, validador, aviso de soma, `PersonDirectory`, `budget.example.json`. 49 testes passando; revisor aprovou.
+### 2026-12-18 — E1-T03 — parte local pronta
+- Conta Cloudflare validada (wrangler OAuth). `relay/` local com 19 testes; revisor aprovou. Sem deploy nem recurso remoto. Falta o app da Meta (CA-5, CA-6, deploy).

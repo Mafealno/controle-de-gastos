@@ -20,3 +20,8 @@ budget.json
 secrets/
 *.secrets.json
 appsettings.*.local.json
+
+## Relé Cloudflare (relay/)
+relay/node_modules/
+relay/.wrangler/
+.dev.vars
