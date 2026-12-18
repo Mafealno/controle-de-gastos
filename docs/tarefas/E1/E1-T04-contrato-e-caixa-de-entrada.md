@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | A fazer |
+| Status | Feito |
 | Entrega | E1 |
 | Tipo | desenvolvimento |
 | Tamanho | M (até 1 dia) |
@@ -43,11 +43,11 @@ Existe o contrato `IMessageSource` e um serviço que grava as mensagens de uma f
 5. Testes (seção 8).
 
 ## 7. Critérios de aceite
-- [ ] CA-1: Dado um lote com mensagens novas, então todas ficam na caixa com `Status = Received` e o `Checkpoint` guarda a posição devolvida.
-- [ ] CA-2: Dado o mesmo lote gravado duas vezes, então não há duplicata nem erro.
-- [ ] CA-3: Dado um lote com uma mensagem já existente e outra nova, então só a nova é inserida e o checkpoint avança.
-- [ ] CA-4: Dada uma falha no meio da gravação, então nada é gravado e o checkpoint não avança.
-- [ ] CA-5: Dado um processo interrompido entre a busca e a gravação, então a próxima execução busca de novo a partir do checkpoint antigo sem perder mensagens.
+- [x] CA-1: Dado um lote com mensagens novas, então todas ficam na caixa com `Status = Received` e o `Checkpoint` guarda a posição devolvida.
+- [x] CA-2: Dado o mesmo lote gravado duas vezes, então não há duplicata nem erro.
+- [x] CA-3: Dado um lote com uma mensagem já existente e outra nova, então só a nova é inserida e o checkpoint avança.
+- [x] CA-4: Dada uma falha no meio da gravação, então nada é gravado e o checkpoint não avança.
+- [x] CA-5: Dado um processo interrompido entre a busca e a gravação, então a próxima execução busca de novo a partir do checkpoint antigo sem perder mensagens.
 
 ## 8. Testes
 
@@ -61,11 +61,11 @@ Existe o contrato `IMessageSource` e um serviço que grava as mensagens de uma f
 N.A.: sem interface.
 
 ## 10. Pronto da tarefa
-- [ ] Critérios de aceite atendidos, com evidência
-- [ ] Testes obrigatórios passando (saída real nos comentários)
-- [ ] Revisão aprovada (N2: a cada tarefa)
-- [ ] Documentação técnica afetada atualizada · N.A.: README entra na T12
-- [ ] Commit em Conventional Commits, pt-BR (`diretivas.md`, a validar)
+- [x] Critérios de aceite atendidos, com evidência
+- [x] Testes obrigatórios passando (saída real nos comentários)
+- [x] Revisão aprovada (N2: a cada tarefa)
+- [x] Documentação técnica afetada atualizada · N.A.: README entra na T12
+- [x] Commit em Conventional Commits, pt-BR (`diretivas.md`, a validar)
 
 ## 11. Diretivas que se aplicam
 xUnit + FluentAssertions; `sealed` por padrão; `record` para DTOs; async com `CancellationToken` propagado; Options pattern com validação na inicialização; `HttpClient` via `IHttpClientFactory`; datas UTC; dinheiro em `decimal`; nomes de código em inglês, mensagens ao usuário em pt-BR; segredos nunca versionados (`diretivas.md`, todas a validar). Monolito, sem abstração além do necessário (`principios.md §5`).
@@ -75,3 +75,7 @@ xUnit + FluentAssertions; `sealed` por padrão; `record` para DTOs; async com `C
 
 ## 13. Comentários
 - 2026-12-18: card criado na etapa 4 da E1.
+- 2026-12-18: iniciada.
+- 2026-12-18: evidência: build 0 avisos/0 erros; `dotnet test`: 22 aprovados, 0 falhas (14 anteriores + 8 novos). Revisor: APROVADO, sem bloqueantes.
+- 2026-12-18: decisões: `Text` e `MediaRef` em colunas novas nullable (migration `AddMessageTextAndMediaRef`); idempotência por consulta prévia dos `WaMessageId` (sem capturar a violação do índice, que fica como rede de segurança; válido com um único escritor, o laço da T09; se houver mais de um escritor, capturar a violação); conversor global de `DateTime` grava UTC e lê com `Kind=Utc` (valor `Unspecified` é tratado como local: as fontes devem entregar UTC); `ProductVersion` do snapshot passou a 10.0.16.
+- 2026-12-18: feito — contrato `IMessageSource` e gravação idempotente com checkpoint na mesma transação.

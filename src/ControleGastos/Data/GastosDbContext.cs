@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace ControleGastos.Data;
 
@@ -7,6 +8,20 @@ public sealed class GastosDbContext(DbContextOptions<GastosDbContext> options) :
     public DbSet<InboundMessage> InboundMessages => Set<InboundMessage>();
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Checkpoint> Checkpoints => Set<Checkpoint>();
+
+    // SQLite não guarda o Kind: grava em UTC e devolve com Kind=Utc.
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+        configurationBuilder.Properties<DateTime?>().HaveConversion<NullableUtcDateTimeConverter>();
+    }
+
+    private sealed class UtcDateTimeConverter() : ValueConverter<DateTime, DateTime>(
+        value => value.ToUniversalTime(), value => DateTime.SpecifyKind(value, DateTimeKind.Utc));
+
+    private sealed class NullableUtcDateTimeConverter() : ValueConverter<DateTime?, DateTime?>(
+        value => value.HasValue ? value.Value.ToUniversalTime() : value,
+        value => value.HasValue ? DateTime.SpecifyKind(value.Value, DateTimeKind.Utc) : value);
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

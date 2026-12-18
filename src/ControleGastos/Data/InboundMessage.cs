@@ -10,6 +10,10 @@ public sealed class InboundMessage
     public DateTime WaTimestamp { get; set; }
     public DateTime ReceivedAt { get; set; }
     public required string RawPayload { get; set; }
+    /// <summary>Texto da mensagem, quando for de texto.</summary>
+    public string? Text { get; set; }
+    /// <summary>Referência opaca da mídia na fonte, usada em OpenMediaAsync.</summary>
+    public string? MediaRef { get; set; }
     public string? MediaPath { get; set; }
     public string? Transcript { get; set; }
     public MessageStatus Status { get; set; } = MessageStatus.Received;

@@ -15,7 +15,7 @@ namespace ControleGastos.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.34");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("ControleGastos.Data.Checkpoint", b =>
                 {
@@ -77,6 +77,9 @@ namespace ControleGastos.Data.Migrations
                     b.Property<string>("MediaPath")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("MediaRef")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("ProcessedAt")
                         .HasColumnType("TEXT");
 
@@ -92,6 +95,9 @@ namespace ControleGastos.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT")
                         .HasDefaultValue("Received");
+
+                    b.Property<string>("Text")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Transcript")
                         .HasColumnType("TEXT");
