@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.log
+
+## Banco local (SQLite e arquivos WAL)
+*.db
+*.db-wal
+*.db-shm
+
+## Segredos e configuração local
+.env
+.env.*
+!.env.example
+budget.json
+secrets/
+*.secrets.json
+appsettings.*.local.json
