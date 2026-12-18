@@ -7,7 +7,7 @@
 | Entrega atual | E1 — registrar gastos por texto e áudio, sem confirmação, mesmo com o PC desligado |
 | Etapa atual | 5 Desenvolver (E1) |
 | Catálogo | 0 feitas · 6 na entrega atual · 10 em espera (ver `01-escopo.md` §5) |
-| Próximo passo | `/devkit:desenvolver E1-T07` (T03 depende de contas Cloudflare e Meta) |
+| Próximo passo | T03 (relé) espera as contas Cloudflare e Meta; sem ela, a T05 a T11 ficam bloqueadas (T06 e T05 dependem da T03) |
 
 ## Portões
 - [x] Briefing aprovado (2026-12-07); mudança de escopo de 2026-12-15 aprovada (2026-12-18)
@@ -65,3 +65,5 @@
 - Repositório git (`main`), .NET 10, EF Core 10.0.16, `DatabaseOptions`. 14 testes passando; revisor aprovou. Commits locais, sem push.
 ### 2026-12-18 — E1-T04 — feita
 - `IMessageSource`, `InboxWriter` (idempotente, checkpoint na mesma transação), colunas `Text` e `MediaRef`, conversor UTC. 22 testes passando; revisor aprovou.
+### 2026-12-18 — E1-T07 — feita
+- Opções de orçamento, validador, aviso de soma, `PersonDirectory`, `budget.example.json`. 49 testes passando; revisor aprovou.

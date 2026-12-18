@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | A fazer |
+| Status | Feito |
 | Entrega | E1 |
 | Tipo | desenvolvimento |
 | Tamanho | P (até meio dia) |
@@ -44,10 +44,10 @@ Não há configuração de orçamento nem de pessoas.
 5. Testes.
 
 ## 7. Critérios de aceite
-- [ ] CA-1: Dado um `budget.json` válido, então pessoas, fontes e segmentos são carregados.
-- [ ] CA-2: Dada uma fonte cujos segmentos não somam o limite, então a aplicação sobe e registra aviso com a diferença.
-- [ ] CA-3: Dado um número cadastrado (com ou sem formatação), então a pessoa é reconhecida; número desconhecido → não reconhecido.
-- [ ] CA-4: Dado arquivo inválido (número duplicado, limite negativo, nome vazio), então a aplicação falha na subida com mensagem clara.
+- [x] CA-1: Dado um `budget.json` válido, então pessoas, fontes e segmentos são carregados.
+- [x] CA-2: Dada uma fonte cujos segmentos não somam o limite, então a aplicação sobe e registra aviso com a diferença.
+- [x] CA-3: Dado um número cadastrado (com ou sem formatação), então a pessoa é reconhecida; número desconhecido → não reconhecido.
+- [x] CA-4: Dado arquivo inválido (número duplicado, limite negativo, nome vazio), então a aplicação falha na subida com mensagem clara.
 
 ## 8. Testes
 
@@ -61,11 +61,11 @@ Não há configuração de orçamento nem de pessoas.
 N.A.: sem interface.
 
 ## 10. Pronto da tarefa
-- [ ] Critérios de aceite atendidos, com evidência
-- [ ] Testes obrigatórios passando (saída real nos comentários)
-- [ ] Revisão aprovada (N2: a cada tarefa)
-- [ ] Documentação técnica afetada atualizada · N.A.: README na T12 (inclui como preencher o orçamento)
-- [ ] Commit em Conventional Commits, pt-BR (`diretivas.md`, a validar)
+- [x] Critérios de aceite atendidos, com evidência
+- [x] Testes obrigatórios passando (saída real nos comentários)
+- [x] Revisão aprovada (N2: a cada tarefa)
+- [x] Documentação técnica afetada atualizada · N.A.: README na T12 (inclui como preencher o orçamento)
+- [x] Commit em Conventional Commits, pt-BR (`diretivas.md`, a validar)
 
 ## 11. Diretivas que se aplicam
 xUnit + FluentAssertions; `sealed` por padrão; `record` para DTOs; async com `CancellationToken` propagado; Options pattern com validação na inicialização; `HttpClient` via `IHttpClientFactory`; datas UTC; dinheiro em `decimal`; nomes de código em inglês, mensagens ao usuário em pt-BR; segredos nunca versionados (`diretivas.md`, todas a validar). Monolito, sem abstração além do necessário (`principios.md §5`).
@@ -75,3 +75,8 @@ xUnit + FluentAssertions; `sealed` por padrão; `record` para DTOs; async com `C
 
 ## 13. Comentários
 - 2026-12-18: card criado na etapa 4 da E1.
+- 2026-12-18: iniciada.
+- 2026-12-18: evidência: build 0 avisos/0 erros; `dotnet test`: 49 aprovados, 0 falhas (22 anteriores + 27 novos). Revisor: APROVADO, sem bloqueantes.
+- 2026-12-18: decisões: JSON em PascalCase sob a seção `Budget` (`Budget:People`, `Budget:Sources`, segmentos aninhados na fonte); número válido tem de 10 a 15 dígitos (limite E.164; regra acrescentada); erros do validador acumulados; `PersonDirectory` assume que o validador já rejeitou duplicados. `budget.example.json` em `src/ControleGastos/`.
+- 2026-12-18: pendências para a T09: registrar `BudgetOptionsValidator` com `ValidateOnStart`, validar antes de montar o `PersonDirectory`, logar `BudgetWarnings.FindSegmentSumMismatches` e trazer os pacotes Configuration.Json e Binder para o host.
+- 2026-12-18: feito — configuração de pessoas, fontes e segmentos com validação, aviso de soma e reconhecimento por número.

@@ -1,0 +1,42 @@
+{
+  "Budget": {
+    "People": [
+      { "Name": "Marcelo", "PhoneNumber": "5511999990001" },
+      { "Name": "Crislaine", "PhoneNumber": "5511999990002" }
+    ],
+    "Sources": [
+      {
+        "Name": "Cartão",
+        "MonthlyLimit": 3000,
+        "Segments": [
+          { "Name": "Mercado", "MonthlyLimit": 1500 },
+          { "Name": "Pessoal Marcelo", "MonthlyLimit": 750 },
+          { "Name": "Pessoal Crislaine", "MonthlyLimit": 750 }
+        ]
+      },
+      {
+        "Name": "VR/VA Flash",
+        "MonthlyLimit": 2000,
+        "Segments": [
+          { "Name": "Restaurante", "MonthlyLimit": 1200 },
+          { "Name": "Mercado", "MonthlyLimit": 800 }
+        ]
+      },
+      {
+        "Name": "Débito",
+        "MonthlyLimit": 1000,
+        "Segments": [
+          { "Name": "Transporte", "MonthlyLimit": 600 },
+          { "Name": "Farmácia", "MonthlyLimit": 400 }
+        ]
+      },
+      {
+        "Name": "Pix",
+        "MonthlyLimit": 10,
+        "Segments": [
+          { "Name": "Outros", "MonthlyLimit": 10 }
+        ]
+      }
+    ]
+  }
+}
